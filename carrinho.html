@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - CreditX</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family: Arial,sans-serif;}
+  body{background-color:#f2f2f2;color:#333;padding-bottom:80px;}
+
+  header{
+    background-color:#ff6600;
+    padding:15px 20px;
+    color:white;
+    display:flex;
+    flex-direction: column;
+    align-items:flex-start;
+    gap:5px;
+  }
+  header .app-name{font-size:1.2em;font-weight:bold;opacity:0.9;}
+  header h1{font-size:1.8em;font-weight:bold;}
+
+  .cart-section{
+    width:90%;
+    max-width:1200px;
+    margin:20px auto 20px auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .cart-card{
+    background-color:#fff;
+    border-radius:12px;
+    padding:8px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 1px 4px rgba(0,0,0,0.1);
+  }
+  .cart-card img{
+    width:45px;
+    height:45px;
+    object-fit:cover;
+    border-radius:8px;
+  }
+  .cart-info{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .cart-info h3{font-size:14px;font-weight:bold;}
+  .cart-info p{font-size:12px;color:#555;}
+  
+  .quantity{
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .quantity button{
+    background-color:#ff6600;
+    border:none;
+    color:white;
+    padding:2px 6px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:12px;
+  }
+  .quantity span{
+    width:20px;
+    text-align:center;
+    display:inline-block;
+  }
+
+  .cart-actions{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:5px;
+  }
+  .cart-actions button{
+    background-color:#ff6600;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:12px;
+    transition: background-color 0.3s;
+  }
+  .cart-actions button:hover{background-color:#e55b00;}
+  .cart-actions .delete-btn{background-color:#ccc;color:#333;}
+  .cart-actions .delete-btn:hover{background-color:#bbb;}
+
+  .cart-total{
+    text-align:right;
+    font-weight:bold;
+    font-size:16px;
+    margin-top:10px;
+  }
+  .buy-selected{
+    width:100%;
+    background-color:#ff6600;
+    border:none;
+    color:white;
+    padding:10px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:14px;
+    margin-top:10px;
+    transition:background-color 0.3s;
+  }
+  .buy-selected:hover{background-color:#e55b00;}
+
+  .related-products{
+    margin-top:15px;
+  }
+  .related-products h3{
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+  .related-list{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+  }
+  .related-item{
+    min-width:80px;
+    background:#fff;
+    border-radius:12px;
+    padding:5px;
+    box-shadow:0 1px 4px rgba(0,0,0,0.1);
+    text-align:center;
+    flex-shrink:0;
+  }
+  .related-item img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:8px;
+  }
+  .related-item p{
+    font-size:12px;
+    margin-top:5px;
+  }
+
+  /* Footer */
+  .app-footer{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background-color:#fff;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    box-shadow:0 -2px 6px rgba(0,0,0,0.1);
+    z-index:100;
+  }
+  .app-footer a{text-decoration:none;}
+  .app-footer button{
+    background:none;
+    border:none;
+    font-size:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:#555;
+    cursor:pointer;
+    transition:transform 0.2s,color 0.2s;
+  }
+  .app-footer button i{
+    font-size:20px;
+    margin-bottom:3px;
+  }
+  .app-footer button.active{color:#ff6600 !important;}
+  .app-footer button:hover i{transform:scale(1.2);}
+
+  @media(max-width:600px){
+    .cart-card{flex-direction:column;align-items:flex-start;}
+    .cart-card img{width:55px;height:55px;}
+    .cart-info h3{font-size:13px;}
+    .cart-info p{font-size:11px;}
+    .quantity button{padding:2px 5px;font-size:11px;}
+    .cart-actions button{padding:4px 8px;font-size:11px;}
+    .related-item{min-width:70px;}
+    .related-item img{width:50px;height:50px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="app-name">CreditX</div>
+  <h1>Carrinho</h1>
+</header>
+
+<div class="cart-section">
+
+  <!-- Card 1 -->
+  <div class="cart-card" data-category="giftcard">
+    <input type="checkbox" class="item-check" data-price="10" data-quantity="1">
+    <img src="giftcard10.png" alt="Gift Card 10">
+    <div class="cart-info">
+      <h3>Gift Card 10 Reais</h3>
+      <p>Quantidade:</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">-</button>
+        <span class="qty">1</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+    <div class="cart-actions">
+      <button onclick="buyItem(10)">Comprar</button>
+      <button onclick="removeItem(this)" class="delete-btn">Excluir</button>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="cart-card" data-category="giftcard">
+    <input type="checkbox" class="item-check" data-price="20" data-quantity="2">
+    <img src="giftcard20.png" alt="Gift Card 20">
+    <div class="cart-info">
+      <h3>Gift Card 20 Reais</h3>
+      <p>Quantidade:</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">-</button>
+        <span class="qty">2</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+    <div class="cart-actions">
+      <button onclick="buyItem(40)">Comprar</button>
+      <button onclick="removeItem(this)" class="delete-btn">Excluir</button>
+    </div>
+  </div>
+
+  <button class="buy-selected" onclick="buySelected()">Comprar selecionados</button>
+
+  <div class="cart-total">
+    Total selecionado: R$<span id="total">0</span>
+  </div>
+
+  <!-- Produtos relacionados -->
+  <div class="related-products">
+    <h3>Você também pode gostar</h3>
+    <div class="related-list" id="relatedList">
+      <!-- Serão preenchidos pelo JS -->
+    </div>
+  </div>
+</div>
+
+<div class="app-footer">
+  <a href="index.html"><button><i class="fas fa-home"></i>Início</button></a>
+  <a href="carrinho.html"><button class="active"><i class="fas fa-shopping-cart"></i>Carrinho</button></a>
+  <a href="notificacoes.html"><button><i class="fas fa-bell"></i>Notificações</button></a>
+  <a href="eu.html"><button><i class="fas fa-user"></i>Eu</button></a>
+</div>
+
+<script>
+const totalEl = document.getElementById('total');
+
+function updateTotal(){
+  const checks = document.querySelectorAll('.item-check');
+  let total = 0;
+  checks.forEach(c => {
+    if(c.checked){
+      const qty = parseInt(c.dataset.quantity);
+      const price = parseFloat(c.dataset.price);
+      total += qty * price;
+    }
+  });
+  totalEl.textContent = total.toFixed(2);
+}
+
+// Quantidade
+function increase(btn){
+  const qtyEl = btn.previousElementSibling;
+  let qty = parseInt(qtyEl.textContent);
+  qty++;
+  qtyEl.textContent = qty;
+  btn.closest('.cart-card').querySelector('.item-check').dataset.quantity = qty;
+  updateTotal();
+  updateRelatedProducts();
+}
+
+function decrease(btn){
+  const qtyEl = btn.nextElementSibling;
+  let qty = parseInt(qtyEl.textContent);
+  if(qty > 1) qty--;
+  qtyEl.textContent = qty;
+  btn.closest('.cart-card').querySelector('.item-check').dataset.quantity = qty;
+  updateTotal();
+  updateRelatedProducts();
+}
+
+// Checkbox
+document.querySelectorAll('.item-check').forEach(c => c.addEventListener('change', updateTotal));
+
+// Comprar selecionados
+function buySelected(){
+  const total = parseFloat(totalEl.textContent);
+  if(total > 0){
+    alert(`Compra realizada! Total: R$${total.toFixed(2)}`);
+  } else {
+    alert("Selecione pelo menos um item para comprar.");
+  }
+}
+
+// Comprar individual
+function buyItem(price){
+  alert(`Compra realizada! Total: R$${price.toFixed(2)}`);
+}
+
+// Remover item
+function removeItem(btn){
+  const card = btn.closest('.cart-card');
+  card.remove();
+  updateTotal();
+  updateRelatedProducts();
+}
+
+// Footer ativo
+window.addEventListener('load', () => {
+  const footerButtons = document.querySelectorAll('.app-footer button');
+  footerButtons.forEach(btn => btn.classList.remove('active'));
+  const currentPage = window.location.pathname.split("/").pop();
+  if(currentPage === "eu.html"){footerButtons[3].classList.add('active');}
+  else if(currentPage === "notificacoes.html"){footerButtons[2].classList.add('active');}
+  else if(currentPage === "carrinho.html"){footerButtons[1].classList.add('active');}
+  else{footerButtons[0].classList.add('active');}
+  updateRelatedProducts();
+});
+
+// Produtos relacionados
+const allProducts = [
+  {name:"Gift Card 5 Reais", img:"giftcard5.png", category:"giftcard"},
+  {name:"Gift Card 50 Reais", img:"giftcard50.png", category:"giftcard"},
+  {name:"Recarga 10 Reais", img:"recarga10.png", category:"recarga"},
+  {name:"Recarga 20 Reais", img:"recarga20.png", category:"recarga"},
+  {name:"Recarga 50 Reais", img:"recarga50.png", category:"recarga"}
+];
+
+function updateRelatedProducts(){
+  const relatedList = document.getElementById('relatedList');
+  relatedList.innerHTML = '';
+  const cartCards = document.querySelectorAll('.cart-card');
+  const addedCategories = new Set();
+  cartCards.forEach(card=>{
+    const category = card.dataset.category;
+    const name = card.querySelector('.cart-info h3').textContent;
+    addedCategories.add(category);
+    const related = allProducts.filter(p=>p.category===category && p.name!==name);
+    related.forEach(p=>{
+      if(!Array.from(relatedList.children).some(c=>c.textContent===p.name)){
+        const div = document.createElement('div');
+        div.className = 'related-item';
+        div.innerHTML = `<img src="${p.img}" alt="${p.name}"><p>${p.name}</p>`;
+        relatedList.appendChild(div);
+      }
+    });
+  });
+}
+</script>
+
+</body>
+</html>

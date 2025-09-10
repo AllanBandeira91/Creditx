@@ -1,0 +1,65 @@
+/* Reset básico já vem do style.css, então aqui apenas ajustes específicos */
+
+/* Notificações */
+.notifications-section {
+  width: 90%;
+  max-width: 1200px;
+  margin: 20px auto 80px auto; /* espaço extra embaixo para footer */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card de notificação */
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 15px 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.notification-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Ícone do card */
+.notification-card i {
+  font-size: 28px;
+  color: #ff6600;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+/* Conteúdo do card */
+.notification-card h4 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+.notification-card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 5px;
+}
+.notification-card span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .notification-card {
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px 10px;
+  }
+  .notification-card i { font-size: 24px; margin-right: 10px; }
+  .notification-card h4 { font-size: 14px; }
+  .notification-card p { font-size: 12px; }
+  .notification-card span { font-size: 10px; }
+}

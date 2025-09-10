@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreditX App</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>CreditX</h1>
+</header>
+
+<!-- Barra de pesquisa -->
+<div class="search-bar">
+  <input type="text" placeholder="Pesquisar...">
+  <button><i class="fas fa-search"></i></button>
+</div>
+
+<!-- Banner de promoções -->
+<div class="carousel">
+  <div class="carousel-track">
+    <div class="carousel-item"><img src="promo1.png" alt="Promoção 1"></div>
+    <div class="carousel-item"><img src="promo2.png" alt="Promoção 2"></div>
+    <div class="carousel-item"><img src="promo3.png" alt="Promoção 3"></div>
+  </div>
+  <div class="carousel-indicators">
+    <div class="active"></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+<!-- Categorias -->
+<div class="categories">
+  <div class="category-card">
+    <i class="fas fa-gamepad"></i>
+    <span>Jogos</span>
+  </div>
+  <div class="category-card">
+    <i class="fas fa-mobile-alt"></i>
+    <span>Celular</span>
+  </div>
+  <div class="category-card">
+    <i class="fas fa-gift"></i>
+    <span>Gift Cards</span>
+  </div>
+</div>
+
+<!-- Seções de produtos -->
+<div class="product-section">
+  <div class="section-header">
+    <h3>Gift Card Play Store</h3>
+    <button class="view-more">Ver mais</button>
+  </div>
+  <div class="products">
+    <div class="product-card"><img src="gift10.png" alt="Gift 10"><span>R$10</span></div>
+    <div class="product-card"><img src="gift20.png" alt="Gift 20"><span>R$20</span></div>
+    <div class="product-card"><img src="gift50.png" alt="Gift 50"><span>R$50</span></div>
+  </div>
+</div>
+
+<!-- Popup de boas-vindas -->
+<div class="popup" id="welcomePopup">
+  <h3>Bem-vindo!</h3>
+  <p>Confira as promoções do dia!</p>
+  <button class="close-btn" id="closePopup">X</button>
+</div>
+
+<!-- Footer estilo app -->
+<div class="app-footer">
+  <button class="active"><i class="fas fa-home"></i>Início</button>
+  <button><i class="fas fa-shopping-cart"></i>Carrinho</button>
+  <button><i class="fas fa-bell"></i>Notificações</button>
+  <a href="eu.html" class="footer-link">
+    <button> <i class="fas fa-user"></i>Eu </button>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+import { createClient } from '@supabase/supabase-js'
+const supabaseUrl = 'https://xbjjoebwahxjjiadwxso.supabase.co'
+const supabaseKey = process.env.SUPABASE_KEY
+const supabase = createClient(supabaseUrl, supabaseKey)
+</script>
+<!-- Scripts -->
+<script src="script.js"></script>
+</body>
+</html>
